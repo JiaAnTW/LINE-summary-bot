@@ -58,17 +58,3 @@ export function textWithoutBotMention(event) {
 export function usageMessage() {
   return '用法：@BOT 小時數（最低 1 分鐘、最高 168 小時），例如：@BOT 0.5';
 }
-
-export function nonTextLabel(messageType) {
-  const labels = {
-    sticker: '貼圖',
-    image: '圖片',
-    video: '影片',
-    audio: '音訊',
-    file: '檔案',
-    location: '位置',
-    template: '模板訊息',
-    flex: 'Flex 訊息',
-  };
-  return `（成員傳送了${labels[messageType] || '非文字訊息'}）`;
-}

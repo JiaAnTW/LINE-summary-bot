@@ -6,7 +6,6 @@ import { createDatabase } from './db.js';
 import { createLineApi } from './line-api.js';
 import {
   getChat,
-  nonTextLabel,
   parseMentionCommand,
   textWithoutBotMention,
   usageMessage,
@@ -76,13 +75,10 @@ async function getDisplayName(event, chat) {
 
 async function persistEvent(event, command) {
   const chat = getChat(event);
-  if (!chat) return;
+  if (!chat || event.message?.type !== 'text') return;
 
   const userId = getUserId(event);
-  const isText = event.message?.type === 'text';
-  const messageText = isText
-    ? textWithoutBotMention(event)
-    : nonTextLabel(event.message?.type);
+  const messageText = textWithoutBotMention(event);
   const displayName = await getDisplayName(event, chat);
 
   await db.insertMessage({
@@ -91,7 +87,7 @@ async function persistEvent(event, command) {
     webhookEventId: event.webhookEventId || null,
     lineMessageId: event.message?.id || null,
     messageType: event.message?.type || 'unknown',
-    isText,
+    isText: true,
     isCommand: Boolean(command),
     userIdCiphertext: cipher.encrypt(userId),
     displayNameCiphertext: cipher.encrypt(displayName),
