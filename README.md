@@ -1,12 +1,14 @@
 # LINE 群組懶人包 BOT
 
-這是一個部署在 Render 的 Node.js LINE BOT。使用者在 LINE 群組或 multi-person chat 中真正 tag BOT 並輸入小時數，例如：
+這是一個部署在 Render 的 Node.js LINE BOT。使用者在 LINE 群組或 multi-person chat 中真正 tag BOT 並輸入小時數（可使用小數），例如：
 
 ```text
 @BOT 3
 ```
 
 BOT 會查詢最近 3 個實際小時內收到的訊息，使用 Gemini 產生少於 100 個 Unicode 字元的繁體中文白話摘要，再發回原聊天室。
+
+可輸入 `0.5` 代表 30 分鐘，最低可輸入 1 分鐘（約 `0.01666667` 小時），最高為 168 小時。
 
 ## 重要限制
 

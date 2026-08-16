@@ -1,4 +1,4 @@
-const MIN_HOURS = 1;
+const MIN_HOURS = 1 / 60;
 const MAX_HOURS = 168;
 
 function getChatSource(source) {
@@ -27,12 +27,12 @@ export function parseMentionCommand(event) {
     .replace(/[ \u3000\n\r\t]+/g, ' ')
     .trim();
 
-  if (!/^\d+$/.test(suffix)) {
+  if (!/^(?:\d+(?:\.\d+)?|\.\d+)$/.test(suffix)) {
     return { kind: 'invalid', reason: 'INVALID_FORMAT' };
   }
 
   const hours = Number(suffix);
-  if (!Number.isSafeInteger(hours) || hours < MIN_HOURS || hours > MAX_HOURS) {
+  if (!Number.isFinite(hours) || hours < MIN_HOURS || hours > MAX_HOURS) {
     return { kind: 'invalid', reason: 'OUT_OF_RANGE' };
   }
 
@@ -56,7 +56,7 @@ export function textWithoutBotMention(event) {
 }
 
 export function usageMessage() {
-  return '用法：@BOT 整數小時（1～168），例如：@BOT 3';
+  return '用法：@BOT 小時數（最低 1 分鐘、最高 168 小時），例如：@BOT 0.5';
 }
 
 export function nonTextLabel(messageType) {

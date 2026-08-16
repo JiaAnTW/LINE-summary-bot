@@ -26,7 +26,8 @@ CREATE TABLE IF NOT EXISTS summary_jobs (
   id UUID PRIMARY KEY,
   chat_type TEXT NOT NULL CHECK (chat_type IN ('group', 'room')),
   chat_id TEXT NOT NULL,
-  requested_hours INTEGER NOT NULL CHECK (requested_hours BETWEEN 1 AND 168),
+  requested_hours NUMERIC(12, 8) NOT NULL
+    CHECK (requested_hours >= (1.0 / 60.0) AND requested_hours <= 168),
   requested_at TIMESTAMPTZ NOT NULL,
   status TEXT NOT NULL CHECK (status IN ('queued', 'running', 'succeeded', 'failed')),
   error_code TEXT,
@@ -41,6 +42,17 @@ CREATE UNIQUE INDEX IF NOT EXISTS summary_jobs_active_chat_idx
 
 CREATE INDEX IF NOT EXISTS summary_jobs_status_idx
   ON summary_jobs (status, created_at);
+
+ALTER TABLE summary_jobs
+  ALTER COLUMN requested_hours TYPE NUMERIC(12, 8)
+  USING requested_hours::numeric;
+
+ALTER TABLE summary_jobs
+  DROP CONSTRAINT IF EXISTS summary_jobs_requested_hours_check;
+
+ALTER TABLE summary_jobs
+  ADD CONSTRAINT summary_jobs_requested_hours_check
+  CHECK (requested_hours >= (1.0 / 60.0) AND requested_hours <= 168);
 `;
 
 export function createDatabase(databaseUrl, nodeEnv) {
