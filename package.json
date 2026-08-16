@@ -1,0 +1,22 @@
+{
+  "name": "line-summary-bot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LINE group chat summarizer backed by Gemini and Supabase PostgreSQL.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "smoke": "node scripts/smoke-check.js"
+  },
+  "dependencies": {
+    "@google/genai": "1.52.0",
+    "@line/bot-sdk": "11.2.0",
+    "dotenv": "16.6.1",
+    "express": "5.2.1",
+    "pg": "8.23.0"
+  }
+}
